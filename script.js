@@ -431,3 +431,94 @@ if (formContato) {
     });
 
 }
+// MENU HAMBÚRGUER MOBILE
+
+const botaoMenuMobile = document.getElementById(
+    "btn-menu-mobile"
+);
+
+const menuNavegacao = document.getElementById(
+    "menu-navegacao"
+);
+
+if (botaoMenuMobile && menuNavegacao) {
+
+    function fecharMenuMobile() {
+
+        menuNavegacao.classList.remove("ativo");
+
+        botaoMenuMobile.innerHTML = `
+            <i class="fa-solid fa-bars"></i>
+        `;
+
+        botaoMenuMobile.setAttribute(
+            "aria-expanded", "false"
+        );
+
+        botaoMenuMobile.setAttribute(
+            "aria-label", "Abrir menu"
+        );
+    }
+
+    botaoMenuMobile.addEventListener("click", () => {
+
+        const menuAberto =
+            menuNavegacao.classList.toggle("ativo");
+
+        botaoMenuMobile.innerHTML = menuAberto
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+
+        botaoMenuMobile.setAttribute(
+            "aria-expanded", String(menuAberto)
+        );
+
+        botaoMenuMobile.setAttribute(
+            "aria-label",
+            menuAberto ? "Fechar menu" : "Abrir menu"
+        );
+
+    });
+
+    // FECHAR AO CLICAR EM UM LINK
+
+    menuNavegacao.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", fecharMenuMobile);
+
+    });
+
+    // FECHAR AO CLICAR FORA
+
+    document.addEventListener("click", evento => {
+
+        if (
+            !menuNavegacao.contains(evento.target) &&
+            !botaoMenuMobile.contains(evento.target)
+        ) {
+            fecharMenuMobile();
+        }
+
+    });
+
+    // FECHAR COM A TECLA ESC
+
+    document.addEventListener("keydown", evento => {
+
+        if (evento.key === "Escape") {
+            fecharMenuMobile();
+        }
+
+    });
+
+    // AJUSTAR AO MUDAR O TAMANHO DA TELA
+
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 768) {
+            fecharMenuMobile();
+        }
+
+    });
+
+}
