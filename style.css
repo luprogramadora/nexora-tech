@@ -2267,3 +2267,239 @@ footer {
         animation: none;
     }
 }
+/* =================================
+   HISTÓRICO DE PEDIDOS
+================================= */
+
+/* BOTÃO DO MENU */
+
+.btn-pedidos {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-pedidos:hover {
+    color: #22d3ee;
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 8px #22d3ee);
+}
+
+/* JANELA DE PEDIDOS */
+
+.modal-pedidos {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-pedidos[hidden] {
+    display: none !important;
+}
+
+.pedidos-conteudo {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: #101827;
+    border: 1px solid #22d3ee;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 0 40px rgba(34, 211, 238, 0.15);
+    animation: entradaConfirmacao 0.4s ease;
+}
+
+.pedidos-conteudo h2 {
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 10px;
+    padding-right: 30px;
+}
+
+.pedidos-conteudo h2 span {
+    color: #22d3ee;
+}
+
+.pedidos-conteudo > p {
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+/* LISTA DE PEDIDOS */
+
+#lista-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pedido-card {
+    background: #080e1b;
+    border: 1px solid #26364a;
+    border-radius: 18px;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+.pedido-card:hover {
+    border-color: #22d3ee;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.10);
+}
+
+/* CABEÇALHO DO PEDIDO */
+
+.pedido-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #26364a;
+}
+
+.pedido-numero {
+    color: #22d3ee;
+    font-size: 17px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.pedido-data {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.pedido-status {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.10);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+/* PRODUTOS DO PEDIDO */
+
+.pedido-produto {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #26364a;
+}
+
+.pedido-produto img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    background: #101827;
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.pedido-produto h4 {
+    color: #ffffff;
+    margin-bottom: 7px;
+}
+
+.pedido-produto p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* RESUMO DO PEDIDO */
+
+.pedido-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 20px;
+}
+
+.pedido-pagamento {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.pedido-total {
+    color: #22d3ee;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* HISTÓRICO VAZIO */
+
+.pedidos-vazios {
+    text-align: center;
+    padding: 50px 20px;
+    color: #94a3b8;
+}
+
+.pedidos-vazios i {
+    display: block;
+    font-size: 55px;
+    color: #22d3ee;
+    margin-bottom: 20px;
+}
+
+.pedidos-vazios h3 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .pedidos-conteudo {
+        padding: 25px 15px;
+    }
+
+    .pedidos-conteudo h2 {
+        font-size: 23px;
+    }
+
+    .pedido-card {
+        padding: 15px;
+    }
+
+    .pedido-numero {
+        font-size: 13px;
+    }
+
+    .pedido-produto img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .pedido-total {
+        font-size: 19px;
+    }
+
+    .btn-pedidos {
+        font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pedidos-conteudo {
+        animation: none;
+    }
+}
