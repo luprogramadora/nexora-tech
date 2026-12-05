@@ -21,8 +21,12 @@ async function testarConexao() {
         console.log("Conexão realizada com sucesso!");
         console.table(dados);
 
+        alert("Conexão com Supabase realizada! " + dados.length + " produtos encontrados.");
+
     } catch (erro) {
         console.error("Erro na conexão:", erro);
+
+        alert("Erro na conexão: " + erro.message);
     }
 }
 
