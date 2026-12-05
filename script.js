@@ -1318,3 +1318,202 @@ function salvarPedidoHistorico(pedido) {
     }
 
 }
+// =================================
+// EXIBIR HISTÓRICO DE PEDIDOS
+// =================================
+
+const modalPedidos = document.getElementById("modal-pedidos");
+
+const listaPedidos = document.getElementById("lista-pedidos");
+
+// EXIBIR PEDIDOS
+
+function mostrarHistoricoPedidos() {
+
+    listaPedidos.innerHTML = "";
+
+    // HISTÓRICO VAZIO
+
+    if (historicoPedidos.length === 0) {
+
+        listaPedidos.innerHTML = `
+            <div class="pedidos-vazios">
+
+                <i class="fa-solid fa-box-open"></i>
+
+                <h3>Nenhum pedido realizado</h3>
+
+                <p>Suas próximas compras aparecerão aqui.</p>
+
+            </div>
+        `;
+
+        return;
+
+    }
+
+    // PERCORRER PEDIDOS
+
+    historicoPedidos.forEach(pedido => {
+
+        const card = document.createElement("article");
+
+        card.className = "pedido-card";
+
+        const dataFormatada = new Date(
+            pedido.data
+        ).toLocaleString("pt-BR");
+
+        // ESTRUTURA DO PEDIDO
+
+        card.innerHTML = `
+            <div class="pedido-header">
+
+                <div>
+
+                    <div class="pedido-numero"></div>
+
+                    <div class="pedido-data"></div>
+
+                </div>
+
+                <span class="pedido-status">
+                    <i class="fa-solid fa-check-circle"></i>
+                    Confirmado
+                </span>
+
+            </div>
+
+            <div class="pedido-produtos"></div>
+
+            <div class="pedido-footer">
+
+                <div class="pedido-pagamento"></div>
+
+                <div class="pedido-total"></div>
+
+            </div>
+        `;
+
+        card.querySelector(".pedido-numero").textContent =
+            "#" + pedido.numero;
+
+        card.querySelector(".pedido-data").textContent =
+            dataFormatada;
+
+        card.querySelector(".pedido-pagamento").textContent =
+            "Pagamento: " + pedido.pagamento;
+
+        card.querySelector(".pedido-total").textContent =
+            formatarPreco(pedido.total);
+
+        // EXIBIR PRODUTOS COMPRADOS
+
+        pedido.produtos.forEach(produto => {
+
+            const item = document.createElement("div");
+
+            item.className = "pedido-produto";
+
+            item.innerHTML = `
+                <img alt="">
+
+                <div>
+
+                    <h4></h4>
+
+                    <p class="pedido-quantidade"></p>
+
+                    <p class="pedido-preco"></p>
+
+                </div>
+            `;
+
+            item.querySelector("img").src = produto.imagem;
+
+            item.querySelector("img").alt = produto.nome;
+
+            item.querySelector("h4").textContent =
+                produto.nome;
+
+            item.querySelector(".pedido-quantidade").textContent =
+                "Quantidade: " + produto.quantidade;
+
+            item.querySelector(".pedido-preco").textContent =
+                formatarPreco(
+                    produto.preco * produto.quantidade
+                );
+
+            card.querySelector(".pedido-produtos").appendChild(item);
+
+        });
+
+        listaPedidos.appendChild(card);
+
+    });
+
+}
+
+// ABRIR JANELA DE PEDIDOS
+
+function abrirHistoricoPedidos() {
+
+    historicoPedidos = carregarHistoricoPedidos();
+
+    mostrarHistoricoPedidos();
+
+    modalPedidos.hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    document.getElementById("fechar-pedidos").focus();
+
+}
+
+// FECHAR JANELA DE PEDIDOS
+
+function fecharHistoricoPedidos() {
+
+    if (modalPedidos.hidden) return;
+
+    modalPedidos.hidden = true;
+
+    document.body.style.overflow = "";
+
+    document.getElementById("abrir-pedidos").focus();
+
+}
+
+// BOTÃO DO MENU
+
+document.getElementById("abrir-pedidos")
+    ?.addEventListener("click", abrirHistoricoPedidos);
+
+// BOTÃO FECHAR
+
+document.getElementById("fechar-pedidos")
+    ?.addEventListener("click", fecharHistoricoPedidos);
+
+// FECHAR CLICANDO FORA
+
+modalPedidos.addEventListener("click", evento => {
+
+    if (evento.target === modalPedidos) {
+
+        fecharHistoricoPedidos();
+
+    }
+
+});
+
+// FECHAR COM A TECLA ESC
+
+document.addEventListener("keydown", evento => {
+
+    if (evento.key === "Escape") {
+
+        fecharHistoricoPedidos();
+
+    }
+
+});
