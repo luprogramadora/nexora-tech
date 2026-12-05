@@ -954,3 +954,61 @@ document.addEventListener("keydown", evento => {
     }
 
 });
+// CONSULTA AUTOMÁTICA DE CEP
+
+const campoCep = document.getElementById("cep-checkout");
+
+if (campoCep) {
+
+    campoCep.addEventListener("input", async () => {
+
+        let cep = campoCep.value.replace(/\D/g, "").slice(0, 8);
+
+        campoCep.value = cep.replace(/^(\d{5})(\d)/, "$1-$2");
+
+        if (cep.length !== 8) return;
+
+        try {
+
+            const resposta = await fetch(
+                `https://viacep.com.br/ws/${cep}/json/`
+            );
+
+            if (!resposta.ok) {
+                throw new Error("Falha na consulta");
+            }
+
+            const endereco = await resposta.json();
+
+            if (campoCep.value.replace(/\D/g, "") !== cep) return;
+
+            if (endereco.erro) {
+                alert("CEP não encontrado.");
+                return;
+            }
+
+            document.getElementById("rua-checkout").value =
+                endereco.logradouro || "";
+
+            document.getElementById("bairro-checkout").value =
+                endereco.bairro || "";
+
+            document.getElementById("cidade-checkout").value =
+                endereco.localidade || "";
+
+            document.getElementById("estado-checkout").value =
+                endereco.uf || "";
+
+            document.getElementById("numero-checkout").focus();
+
+        } catch (erro) {
+
+            console.error("Erro ao consultar CEP:", erro);
+
+            alert("Não foi possível consultar o CEP. Preencha o endereço manualmente.");
+
+        }
+
+    });
+
+}
