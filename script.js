@@ -1175,6 +1175,39 @@ if (formularioCheckout) {
         // GERAR PEDIDO
 
         const numeroPedido = gerarNumeroPedido();
+        // SALVAR PEDIDO NO HISTÓRICO
+
+const novoPedido = {
+
+    numero: numeroPedido,
+
+    data: new Date().toISOString(),
+
+    produtos: carrinho.map(produto => ({
+
+        nome: produto.nome,
+
+        imagem: produto.imagem,
+
+        preco: produto.preco,
+
+        quantidade: produto.quantidade
+
+    })),
+
+    subtotal: subtotal,
+
+    frete: frete,
+
+    total: total,
+
+    pagamento: formasPagamento[pagamento],
+
+    status: "Confirmado"
+
+};
+
+salvarPedidoHistorico(novoPedido);
 
         // PREENCHER CONFIRMAÇÃO
 
@@ -1239,3 +1272,49 @@ document.getElementById("continuar-comprando")?.addEventListener("click", () => 
     });
 
 });
+// =================================
+// HISTÓRICO DE PEDIDOS
+// =================================
+
+function carregarHistoricoPedidos() {
+
+    try {
+
+        const dados = JSON.parse(
+            localStorage.getItem("nexoraPedidos")
+        );
+
+        return Array.isArray(dados) ? dados : [];
+
+    } catch (erro) {
+
+        console.error("Erro ao carregar pedidos:", erro);
+
+        return [];
+
+    }
+
+}
+
+let historicoPedidos = carregarHistoricoPedidos();
+
+function salvarPedidoHistorico(pedido) {
+
+    historicoPedidos.unshift(pedido);
+
+    try {
+
+        localStorage.setItem(
+            "nexoraPedidos",
+            JSON.stringify(historicoPedidos)
+        );
+
+    } catch (erro) {
+
+        console.error("Erro ao salvar pedido:", erro);
+
+        alert("Não foi possível salvar o histórico neste navegador.");
+
+    }
+
+}
