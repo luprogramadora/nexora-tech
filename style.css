@@ -972,3 +972,109 @@ footer {
     padding: 50px 20px;
     color: #94a3b8;
 }
+
+/* OFERTAS ESPECIAIS */
+
+.ofertas {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin: 60px auto;
+    width: 90%;
+    max-width: 1200px;
+    padding: 60px;
+    background: radial-gradient(
+        circle at right,
+        #12365c,
+        #101b2d,
+        #080e19
+    );
+    border: 1px solid #22d3ee50;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 0 40px #22d3ee15;
+    scroll-margin-top: 150px;
+}
+
+.ofertas-banner {
+    position: relative;
+    flex: 1;
+    z-index: 2;
+}
+
+.ofertas-etiqueta {
+    display: inline-block;
+    color: #22d3ee;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.ofertas-banner h2 {
+    color: white;
+    font-size: clamp(32px, 5vw, 55px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.ofertas-banner h2 span {
+    color: #22d3ee;
+    text-shadow: 0 0 25px #22d3ee60;
+}
+
+.ofertas-banner p {
+    color: #94a3b8;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.ofertas-imagem {
+    width: 45%;
+    max-width: 450px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px #22d3ee50);
+    animation: flutuarOferta 4s ease-in-out infinite;
+}
+
+@keyframes flutuarOferta {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* OFERTAS NO CELULAR */
+
+@media (max-width: 768px) {
+
+    .ofertas {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px 20px;
+        gap: 30px;
+    }
+
+    .ofertas-imagem {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .ofertas-banner p {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ofertas-imagem {
+        animation: none;
+    }
+}
