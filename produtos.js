@@ -5,7 +5,7 @@ const produtos = [
         categoria: "Audio",
         preco: 249.90,
         precoAntigo: 349.90,
-        imagem: "imagens/headset.png",
+        imagem: "headset.png",
         selo: "OFERTA"
     },
     {
@@ -14,7 +14,7 @@ const produtos = [
         categoria: "Perifericos",
         preco: 329.90,
         precoAntigo: 429.90,
-        imagem: "imagens/teclado.png",
+        imagem: "teclado.png",
         selo: "DESTAQUE"
     },
     {
@@ -23,7 +23,7 @@ const produtos = [
         categoria: "Perifericos",
         preco: 159.90,
         precoAntigo: 219.90,
-        imagem: "imagens/mouse.png",
+        imagem: "mouse.png",
         selo: "OFERTA"
     },
     {
@@ -32,7 +32,7 @@ const produtos = [
         categoria: "Smartwatch",
         preco: 299.90,
         precoAntigo: 399.90,
-        imagem: "imagens/smartwatch.png",
+        imagem: "smartwatch.png",
         selo: "NOVO"
     },
     {
@@ -41,7 +41,7 @@ const produtos = [
         categoria: "Monitores",
         preco: 1299.90,
         precoAntigo: 1599.90,
-        imagem: "imagens/monitor.png",
+        imagem: "monitor.png",
         selo: "PREMIUM"
     },
     {
@@ -50,7 +50,7 @@ const produtos = [
         categoria: "Acessorios",
         preco: 189.90,
         precoAntigo: 249.90,
-        imagem: "imagens/controle.png",
+        imagem: "controle.png",
         selo: "NOVO"
-    }
+    },
 ];
