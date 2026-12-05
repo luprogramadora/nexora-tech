@@ -628,6 +628,59 @@
     </div>
 
 </div>
+        <!-- CONFIRMAÇÃO DO PEDIDO -->
+
+<div id="pedido-confirmado"
+     class="pedido-confirmado"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Pedido confirmado"
+     hidden>
+
+    <div class="confirmacao-conteudo">
+
+        <div class="confirmacao-icone">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h2>PEDIDO CONFIRMADO!</h2>
+
+        <p id="mensagem-pedido"></p>
+
+        <div class="confirmacao-resumo">
+
+            <p>Número do pedido</p>
+
+            <strong id="numero-pedido"></strong>
+
+            <p>Valor total</p>
+
+            <strong id="valor-pedido"></strong>
+
+            <p>Forma de pagamento</p>
+
+            <strong id="pagamento-pedido"></strong>
+
+        </div>
+
+        <p class="aviso-checkout">
+            Compra demonstrativa.
+            Nenhum pagamento foi realizado.
+        </p>
+
+        <button id="continuar-comprando"
+                class="btn-principal"
+                type="button">
+
+            Continuar comprando
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+</div>
  <script src="produtos.js"></script>
         <script src="script.js?v=3"></script>
 
