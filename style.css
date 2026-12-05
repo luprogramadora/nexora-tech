@@ -1843,3 +1843,245 @@ footer {
     }
 
 }
+/* CHECKOUT NEXORA TECH */
+
+.checkout-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.checkout-modal[hidden] {
+    display: none;
+}
+
+.checkout-conteudo {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #101827;
+    border: 1px solid #22d3ee;
+    border-radius: 20px;
+    padding: 35px;
+    box-sizing: border-box;
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.15);
+    animation: abrirModal 0.25s ease;
+}
+
+.checkout-conteudo h2 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.checkout-conteudo h2 span {
+    color: #22d3ee;
+}
+
+.checkout-conteudo > p {
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+/* ORGANIZAÇÃO DAS COLUNAS */
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.checkout-dados,
+.checkout-resumo {
+    min-width: 0;
+}
+
+.checkout-dados h3,
+.checkout-resumo h3 {
+    color: #22d3ee;
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+/* CAMPOS DO FORMULÁRIO */
+
+.checkout-dados label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.checkout-dados input,
+.checkout-dados select {
+    width: 100%;
+    box-sizing: border-box;
+    background: #080f1d;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: white;
+    padding: 13px;
+    font-size: 15px;
+    margin-bottom: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+    color-scheme: dark;
+}
+
+.checkout-dados input:focus,
+.checkout-dados select:focus {
+    border-color: #22d3ee;
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.15);
+}
+
+.checkout-dados input::placeholder {
+    color: #64748b;
+}
+
+/* RESUMO DO PEDIDO */
+
+.checkout-resumo {
+    background: #080f1d;
+    border: 1px solid #263449;
+    border-radius: 15px;
+    padding: 25px;
+    position: sticky;
+    top: 0;
+}
+
+.resumo-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #263449;
+}
+
+.resumo-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: #101827;
+    border-radius: 8px;
+}
+
+.resumo-item h4 {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.resumo-item p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.resumo-item strong {
+    color: #22d3ee;
+}
+
+#resumo-valores {
+    margin-top: 20px;
+}
+
+.resumo-linha {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #cbd5e1;
+    padding: 10px 0;
+}
+
+.resumo-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #22d3ee;
+    font-size: 23px;
+    font-weight: bold;
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+    margin-top: 10px;
+}
+
+/* BOTÃO CONFIRMAR PEDIDO */
+
+.checkout-resumo .btn-finalizar {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 10px;
+    background: #22d3ee;
+    color: #080f1d;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.checkout-resumo .btn-finalizar:hover {
+    background: #67e8f9;
+}
+
+.aviso-checkout {
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* CHECKOUT NO CELULAR */
+
+@media (max-width: 768px) {
+
+    .checkout-modal {
+        padding: 10px;
+    }
+
+    .checkout-conteudo {
+        padding: 45px 18px 20px;
+        max-height: 92vh;
+    }
+
+    .checkout-conteudo h2 {
+        font-size: 24px;
+    }
+
+    .checkout-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .checkout-resumo {
+        position: static;
+        padding: 18px;
+    }
+
+    .checkout-dados input,
+    .checkout-dados select {
+        font-size: 16px;
+    }
+
+    .resumo-total {
+        font-size: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .checkout-conteudo {
+        animation: none;
+    }
+
+}
