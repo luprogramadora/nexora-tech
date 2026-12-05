@@ -54,3 +54,92 @@ const produtos = [
         selo: "NOVO"
     },
 ];
+// INFORMAÇÕES DETALHADAS DOS PRODUTOS
+
+const informacoesProdutos = {
+
+    "headset.png": {
+
+        descricao: "Experimente uma nova dimensão sonora com um headset gamer desenvolvido para proporcionar conforto, imersão e estilo durante suas partidas.",
+
+        especificacoes: [
+            "Som estéreo imersivo",
+            "Microfone integrado",
+            "Iluminação RGB",
+            "Almofadas confortáveis",
+            "Design ergonômico"
+        ]
+
+    },
+
+    "teclado.png": {
+
+        descricao: "Eleve o desempenho do seu setup com um teclado gamer que combina precisão, velocidade e iluminação personalizada.",
+
+        especificacoes: [
+            "Teclas mecânicas",
+            "Iluminação RGB",
+            "Resposta rápida",
+            "Tecnologia anti-ghosting",
+            "Estrutura resistente"
+        ]
+
+    },
+
+    "mouse.png": {
+
+        descricao: "Tenha mais controle e precisão em cada movimento. Ideal para jogos competitivos e atividades do dia a dia.",
+
+        especificacoes: [
+            "Sensor óptico de precisão",
+            "DPI ajustável",
+            "Iluminação RGB",
+            "Botões laterais",
+            "Design ergonômico"
+        ]
+
+    },
+
+    "smartwatch.png": {
+
+        descricao: "Tecnologia e praticidade no seu pulso. Acompanhe suas atividades diárias e receba notificações com um design moderno.",
+
+        especificacoes: [
+            "Tela sensível ao toque",
+            "Conexão Bluetooth",
+            "Notificações inteligentes",
+            "Modos esportivos",
+            "Pulseira ajustável"
+        ]
+
+    },
+
+    "monitor.png": {
+
+        descricao: "Desfrute de imagens impressionantes, movimentos fluidos e uma experiência visual envolvente para jogos e produtividade.",
+
+        especificacoes: [
+            "Resolução Full HD",
+            "Taxa de atualização de 144 Hz",
+            "Bordas finas",
+            "Conexão HDMI",
+            "Design gamer"
+        ]
+
+    },
+
+    "controle.png": {
+
+        descricao: "Domine suas partidas com um controle desenvolvido para oferecer liberdade de movimento, precisão e conforto.",
+
+        especificacoes: [
+            "Conexão sem fio",
+            "Vibração integrada",
+            "Botões de alta precisão",
+            "Bateria recarregável",
+            "Design ergonômico"
+        ]
+
+    }
+
+};
