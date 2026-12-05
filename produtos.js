@@ -1,11 +1,12 @@
-const produtos = [
+
+        const produtos = [
     {
         id: 1,
         nome: "Headset Gamer Nexora X1",
         categoria: "Audio",
         preco: 249.90,
         precoAntigo: 349.90,
-        imagem: "headset.png",
+        imagem: "headset.webp",
         selo: "OFERTA"
     },
     {
@@ -14,7 +15,7 @@ const produtos = [
         categoria: "Perifericos",
         preco: 329.90,
         precoAntigo: 429.90,
-        imagem: "teclado.png",
+        imagem: "teclado.webp",
         selo: "DESTAQUE"
     },
     {
@@ -32,7 +33,7 @@ const produtos = [
         categoria: "Smartwatch",
         preco: 299.90,
         precoAntigo: 399.90,
-        imagem: "smartwatch.png",
+        imagem: "smartwatch.webp",
         selo: "NOVO"
     },
     {
@@ -41,7 +42,7 @@ const produtos = [
         categoria: "Monitores",
         preco: 1299.90,
         precoAntigo: 1599.90,
-        imagem: "monitor.png",
+        imagem: "monitor.webp",
         selo: "PREMIUM"
     },
     {
@@ -50,7 +51,7 @@ const produtos = [
         categoria: "Acessorios",
         preco: 189.90,
         precoAntigo: 249.90,
-        imagem: "controle.png",
+        imagem: "controle.webp",
         selo: "NOVO"
     }
 ];
@@ -59,7 +60,7 @@ const produtos = [
 
 const informacoesProdutos = {
 
-    "headset.png": {
+    "headset.webp": {
 
         descricao: "Experimente uma nova dimensão sonora com um headset gamer desenvolvido para proporcionar conforto, imersão e estilo durante suas partidas.",
 
@@ -73,7 +74,7 @@ const informacoesProdutos = {
 
     },
 
-    "teclado.png": {
+    "teclado.webp": {
 
         descricao: "Eleve o desempenho do seu setup com um teclado gamer que combina precisão, velocidade e iluminação personalizada.",
 
@@ -101,7 +102,7 @@ const informacoesProdutos = {
 
     },
 
-    "smartwatch.png": {
+    "smartwatch.webp": {
 
         descricao: "Tecnologia e praticidade no seu pulso. Acompanhe suas atividades diárias e receba notificações com um design moderno.",
 
@@ -115,7 +116,7 @@ const informacoesProdutos = {
 
     },
 
-    "monitor.png": {
+    "monitor.webp": {
 
         descricao: "Desfrute de imagens impressionantes, movimentos fluidos e uma experiência visual envolvente para jogos e produtividade.",
 
@@ -129,7 +130,7 @@ const informacoesProdutos = {
 
     },
 
-    "controle.png": {
+    "controle.webp": {
 
         descricao: "Domine suas partidas com um controle desenvolvido para oferecer liberdade de movimento, precisão e conforto.",
 
