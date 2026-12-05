@@ -1058,3 +1058,184 @@ if (campoTelefone) {
     });
 
 }
+// =================================
+// CONFIRMAÇÃO DO PEDIDO
+// =================================
+
+const formularioCheckout = document.getElementById("form-checkout");
+
+const janelaConfirmacao = document.getElementById("pedido-confirmado");
+
+// GERAR NÚMERO DO PEDIDO
+
+function gerarNumeroPedido() {
+
+    const data = new Date();
+
+    const ano = data.getFullYear();
+
+    const mes = String(data.getMonth() + 1).padStart(2, "0");
+
+    const dia = String(data.getDate()).padStart(2, "0");
+
+    const codigo = Date.now().toString(36).toUpperCase();
+
+    return `NXR-${ano}${mes}${dia}-${codigo}`;
+
+}
+
+// CONFIRMAR PEDIDO
+
+if (formularioCheckout) {
+
+    formularioCheckout.addEventListener("submit", (evento) => {
+
+        evento.preventDefault();
+
+        if (carrinho.length === 0) {
+
+            alert("Seu carrinho está vazio.");
+
+            return;
+
+        }
+
+        const nome = document.getElementById("nome-checkout").value.trim();
+
+        const telefone = document.getElementById("telefone-checkout").value.replace(/\D/g, "");
+
+        const cep = document.getElementById("cep-checkout").value.replace(/\D/g, "");
+
+        const pagamento = document.getElementById("pagamento-checkout").value;
+
+        // VALIDAR NOME
+
+        if (nome.length < 3) {
+
+            alert("Informe seu nome corretamente.");
+
+            return;
+
+        }
+
+        // VALIDAR TELEFONE
+
+        if (telefone.length !== 10 && telefone.length !== 11) {
+
+            alert("Informe um telefone com DDD válido.");
+
+            return;
+
+        }
+
+        // VALIDAR CEP
+
+        if (cep.length !== 8) {
+
+            alert("Informe um CEP com 8 números.");
+
+            return;
+
+        }
+
+        // VALIDAR PAGAMENTO
+
+        if (!pagamento) {
+
+            alert("Escolha uma forma de pagamento.");
+
+            return;
+
+        }
+
+        // CALCULAR TOTAL
+
+        const subtotal = carrinho.reduce((total, produto) => {
+
+            return total + produto.preco * produto.quantidade;
+
+        }, 0);
+
+        const frete = calcularFrete(subtotal);
+
+        const total = subtotal + frete;
+
+        // FORMAS DE PAGAMENTO
+
+        const formasPagamento = {
+
+            pix: "Pix",
+
+            cartao: "Cartão de crédito",
+
+            boleto: "Boleto bancário"
+
+        };
+
+        // GERAR PEDIDO
+
+        const numeroPedido = gerarNumeroPedido();
+
+        // PREENCHER CONFIRMAÇÃO
+
+        document.getElementById("mensagem-pedido").textContent =
+            `Obrigado, ${nome.split(" ")[0]}! Seu pedido demonstrativo foi realizado com sucesso.`;
+
+        document.getElementById("numero-pedido").textContent =
+            "#" + numeroPedido;
+
+        document.getElementById("valor-pedido").textContent =
+            formatarPreco(total);
+
+        document.getElementById("pagamento-pedido").textContent =
+            formasPagamento[pagamento];
+
+        // LIMPAR CARRINHO
+
+        carrinho = [];
+
+        salvarCarrinho();
+
+        atualizarCarrinho();
+
+        // LIMPAR FORMULÁRIO
+
+        formularioCheckout.reset();
+
+        // ABRIR CONFIRMAÇÃO
+
+        fecharCheckout();
+
+        janelaConfirmacao.hidden = false;
+
+        document.body.style.overflow = "hidden";
+
+        document.getElementById("continuar-comprando").focus();
+
+    });
+
+}
+
+// FECHAR CONFIRMAÇÃO
+
+function fecharConfirmacao() {
+
+    janelaConfirmacao.hidden = true;
+
+    document.body.style.overflow = "";
+
+}
+
+// CONTINUAR COMPRANDO
+
+document.getElementById("continuar-comprando")?.addEventListener("click", () => {
+
+    fecharConfirmacao();
+
+    document.getElementById("produtos").scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+});
