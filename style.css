@@ -126,7 +126,7 @@ button {
     position: relative;
     z-index: 5;
     max-width: 550px;
-    animation: entrada 1.2s ease both;
+}
 }
 
 .hero-etiqueta {
