@@ -2085,3 +2085,17 @@ footer {
     }
 
 }
+/* Correção da visibilidade do checkout */
+
+#checkout-modal:not([hidden]) {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+}
+
+#checkout-modal[hidden] {
+    display: none !important;
+}
