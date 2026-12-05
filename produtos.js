@@ -23,7 +23,7 @@ const produtos = [
         categoria: "Perifericos",
         preco: 159.90,
         precoAntigo: 219.90,
-        imagem: "mouse.png",
+        imagem: "mouse.webp",
         selo: "OFERTA"
     },
     {
@@ -52,8 +52,9 @@ const produtos = [
         precoAntigo: 249.90,
         imagem: "controle.png",
         selo: "NOVO"
-    },
+    }
 ];
+
 // INFORMAÇÕES DETALHADAS DOS PRODUTOS
 
 const informacoesProdutos = {
@@ -86,7 +87,7 @@ const informacoesProdutos = {
 
     },
 
-     "mouse.webp",: {
+    "mouse.webp": {
 
         descricao: "Tenha mais controle e precisão em cada movimento. Ideal para jogos competitivos e atividades do dia a dia.",
 
