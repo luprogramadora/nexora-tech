@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>NEXORA TECH | Tecnologia sem limites</title>
+
+        <meta name="description" content="Explore uma nova experiência em tecnologia, inovação e performance.">
+
+        <link rel="stylesheet" href="style.css">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+        <!-- MENU PRINCIPAL -->
+
+        <header class="header">
+
+                <a href="#inicio" class="logo">
+                        <i class="fa-solid fa-microchip"></i>
+                        NEXORA <span>TECH</span>
+                </a>
+
+                <nav class="menu">
+                        <a href="#inicio">Início</a>
+                        <a href="#produtos">Produtos</a>
+                        <a href="#ofertas">Ofertas</a>
+                        <a href="#contato">Contato</a>
+                </nav>
+
+                <div class="acoes-header">
+
+                        <button id="btn-pesquisa" aria-label="Pesquisar">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+
+                        <button id="btn-favoritos" aria-label="Favoritos">
+                                <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <button class="btn-carrinho" id="abrir-carrinho" aria-label="Abrir carrinho">
+
+                                <i class="fa-solid fa-cart-shopping"></i>
+
+                                <span id="contador-carrinho">0</span>
+
+                        </button>
+
+                </div>
+
+        </header>
+
+        <!-- BANNER CINEMATOGRÁFICO -->
+
+        <main>
+
+                <section id="inicio" class="hero">
+
+                        <div class="particulas" aria-hidden="true"></div>
+
+                        <div class="texto-fundo" aria-hidden="true">
+                                NEXT LEVEL
+                        </div>
+
+                        <div class="hero-conteudo">
+
+                                <span class="hero-etiqueta">
+                                        A NOVA ERA DA TECNOLOGIA
+                                </span>
+
+                                <h1>
+                                        Tecnologia
+                                        <span>sem limites.</span>
+                                </h1>
+
+                                <p>
+                                        Descubra uma nova dimensão de
+                                        performance, inovação e tecnologia.
+                                </p>
+
+                                <a href="#produtos" class="btn-principal">
+                                        Explorar produtos
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+
+                        </div>
+
+                        <div class="hero-visual">
+
+                                <div class="circulo-neon"></div>
+
+                                <img src="imagens/headset.png" class="produto-flutuante" alt="Headset gamer Nexora">
+
+                                <div class="plataforma"></div>
+
+                        </div>
+
+                </section>
+
+                <!-- BENEFÍCIOS -->
+
+                <section class="beneficios">
+
+                        <div>
+                                <i class="fa-solid fa-truck-fast"></i>
+                                <h3>Entrega rápida</h3>
+                        </div>
+
+                        <div>
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <h3>Compra segura</h3>
+                        </div>
+
+                        <div>
+                                <i class="fa-solid fa-headset"></i>
+                                <h3>Suporte especializado</h3>
+                        </div>
+
+                </section>
+
+                <!-- CATÁLOGO -->
+
+                <section id="produtos">
+
+                        <p class="etiqueta-secao">EXPLORE A TECNOLOGIA</p>
+
+                        <h2>Produtos em destaque</h2>
+
+                        <p class="subtitulo-secao">
+                                Eleve sua experiência para o próximo nível.
+                        </p>
+                        <div class="barra-pesquisa">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input type="search" id="pesquisa-produtos" placeholder="O que você está procurando?"
+                                        aria-label="Pesquisar produtos">
+
+                        </div>
+                        <div class="filtros">
+
+                                <button class="filtro ativo" data-categoria="Todos">
+                                        Todos
+                                </button>
+
+                                <button class="filtro" data-categoria="Audio">
+                                        Áudio
+                                </button>
+
+                                <button class="filtro" data-categoria="Perifericos">
+                                        Periféricos
+                                </button>
+
+                                <button class="filtro" data-categoria="Smartwatch">
+                                        Smartwatch
+                                </button>
+
+                                <button class="filtro" data-categoria="Monitores">
+                                        Monitores
+                                </button>
+
+                                <button class="filtro" data-categoria="Acessorios">
+                                        Acessórios
+                                </button>
+
+                        </div>
+
+                        <div class="produtos-grid" id="lista-produtos"></div>
+
+                </section>
+        </main>
+
+        <footer>
+                <p>© 2026 NEXORA TECH</p>
+                <p>Projeto demonstrativo de e-commerce.</p>
+        </footer>
+        <!-- CARRINHO DE COMPRAS -->
+
+        <div class="carrinho-overlay" id="carrinho-overlay"></div>
+
+        <aside class="carrinho-lateral" id="carrinho-lateral">
+
+                <div class="carrinho-header">
+                        <h2>Meu carrinho</h2>
+
+                        <button id="fechar-carrinho" aria-label="Fechar carrinho">
+                                &times;
+                        </button>
+                </div>
+
+                <div id="itens-carrinho" class="itens-carrinho">
+
+                        <p>Seu carrinho está vazio.</p>
+
+                </div>
+
+                <div class="carrinho-footer">
+
+                        <div class="carrinho-total">
+                                <span>Total:</span>
+                                <strong id="total-carrinho">R$ 0,00</strong>
+                        </div>
+
+                        <button id="finalizar-compra" class="btn-finalizar">
+                                Finalizar compra
+                        </button>
+
+                </div>
+
+        </aside>-->
+
+        <script src="produtos.js"></script>
+        <script src="script.js"></script>
+
+</body>
+
+</html>
