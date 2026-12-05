@@ -66,7 +66,7 @@ function mostrarProdutos(categoria = "Todos") {
             ${produto.selo}
             </span>
 
-            <div class="imagem-produto">
+            <div class="imagem-produto" data-id="${produto.id}">
             <img src="${produto.imagem}"
             alt="${produto.nome}"
             loading="lazy">
@@ -636,3 +636,156 @@ observadorFavoritos.observe(
 );
 
 atualizarFavoritos();
+// MODAL DE DETALHES DOS PRODUTOS
+
+const modalProduto = document.getElementById("modal-produto");
+
+const detalhesProduto = document.getElementById("detalhes-produto");
+
+function abrirDetalhes(id) {
+
+    const produto = produtos.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!produto || !modalProduto || !detalhesProduto) return;
+
+    const nomeImagem = produto.imagem.split("/").pop();
+
+    const informacoes = informacoesProdutos[nomeImagem] || {
+        descricao: "Conheça este produto da NEXORA TECH.",
+        especificacoes: []
+    };
+
+    detalhesProduto.innerHTML = `
+
+        <div class="detalhes-grid">
+
+            <div class="detalhes-imagem">
+
+                <img src="${produto.imagem}"
+                     alt="${produto.nome}">
+
+            </div>
+
+            <div class="detalhes-info">
+
+                <span class="categoria-produto">
+                    ${produto.categoria}
+                </span>
+
+                <h2>${produto.nome}</h2>
+
+                <div class="detalhes-avaliacao">
+                    ★★★★★
+                    <small>Avaliação demonstrativa</small>
+                </div>
+
+                <p class="preco-antigo">
+                    ${formatarPreco(produto.precoAntigo)}
+                </p>
+
+                <p class="preco-atual">
+                    ${formatarPreco(produto.preco)}
+                </p>
+
+                <p class="detalhes-descricao">
+                    ${informacoes.descricao}
+                </p>
+
+                <h3>Especificações técnicas</h3>
+
+                <ul class="detalhes-especificacoes">
+
+                    ${informacoes.especificacoes.map(item => `
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            ${item}
+                        </li>
+                    `).join("")}
+
+                </ul>
+
+                <button class="btn-comprar"
+                        data-id="${produto.id}">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    Adicionar ao carrinho
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+    modalProduto.hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    document.getElementById("fechar-modal")?.focus();
+
+}
+
+// FECHAR DETALHES
+
+function fecharDetalhes() {
+
+    if (!modalProduto) return;
+
+    modalProduto.hidden = true;
+
+    const carrinhoAberto = document
+        .getElementById("carrinho-lateral")
+        ?.classList.contains("ativo");
+
+    if (!carrinhoAberto) {
+        document.body.style.overflow = "";
+    }
+
+}
+
+// ABRIR AO CLICAR NA IMAGEM
+
+document.addEventListener("click", evento => {
+
+    const imagem = evento.target.closest(
+        ".imagem-produto"
+    );
+
+    if (imagem) {
+        abrirDetalhes(imagem.dataset.id);
+    }
+
+});
+
+// BOTÕES E FECHAMENTO DO MODAL
+
+if (modalProduto) {
+
+    document.getElementById("fechar-modal")
+        ?.addEventListener("click", fecharDetalhes);
+
+    modalProduto.addEventListener("click", evento => {
+
+        if (evento.target === modalProduto) {
+            fecharDetalhes();
+        }
+
+        if (evento.target.closest(".btn-comprar")) {
+            fecharDetalhes();
+        }
+
+    });
+
+    document.addEventListener("keydown", evento => {
+
+        if (evento.key === "Escape" && !modalProduto.hidden) {
+            fecharDetalhes();
+        }
+
+    });
+
+}
