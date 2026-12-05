@@ -353,6 +353,20 @@ document.addEventListener("click", evento => {
         abrirCarrinho();
     }
 });
+// FECHAR AO CLICAR FORA
+
+document.addEventListener("click", evento => {
+
+    const caminho = evento.composedPath();
+
+    if (
+        !caminho.includes(menuNavegacao) &&
+        !caminho.includes(botaoMenuMobile)
+    ) {
+        fecharMenuMobile();
+    }
+
+});
 
 // FECHAR COM A TECLA ESC
 
