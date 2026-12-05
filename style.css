@@ -1290,3 +1290,155 @@ footer {
         transform: translateY(0);
     }
 }
+/* RODAPÉ NEXORA TECH */
+
+.footer-nexora {
+    background: #060b14;
+    border-top: 1px solid #22d3ee50;
+    box-shadow: 0 -10px 40px #22d3ee08;
+    padding: 60px 5% 25px;
+    margin-top: 60px;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 35px;
+}
+
+/* MARCA */
+
+.footer-marca h2 {
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.footer-marca h2 span {
+    color: #22d3ee;
+    text-shadow: 0 0 15px #22d3ee70;
+}
+
+.footer-nexora p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* REDES SOCIAIS */
+
+.footer-redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.footer-redes i {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #101b2d;
+    border: 1px solid #22d3ee30;
+    border-radius: 10px;
+    color: #22d3ee;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.footer-redes i:hover {
+    background: #22d3ee;
+    color: #080e19;
+    box-shadow: 0 0 20px #22d3ee60;
+    transform: translateY(-5px);
+}
+
+/* LINKS */
+
+.footer-nexora h3 {
+    color: #22d3ee;
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.footer-links a {
+    display: block;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #22d3ee;
+    transform: translateX(5px);
+}
+
+/* PAGAMENTOS */
+
+.pagamento-icones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.pagamento-icones i {
+    font-size: 30px;
+    color: #e2e8f0;
+}
+
+.footer-pagamento p i {
+    color: #22d3ee;
+    margin-right: 5px;
+}
+
+/* DIREITOS RESERVADOS */
+
+.footer-final {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 25px;
+    border-top: 1px solid #22d3ee20;
+    text-align: center;
+}
+
+.footer-final p {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.footer-final p:last-child {
+    color: #22d3ee;
+    font-weight: 600;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-nexora {
+        padding: 35px 6% 20px;
+    }
+}
