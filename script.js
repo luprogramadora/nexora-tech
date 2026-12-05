@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const particulas = document.querySelector(".particulas");
 
     if (particulas) {
-        for (let i = 0; i < 35; i++) {
+        for (let i = 0; i < 8; i++) { {
 
             const particula = document.createElement("span");
 
@@ -353,18 +353,7 @@ document.addEventListener("click", evento => {
         abrirCarrinho();
     }
 });
-// FECHAR AO CLICAR FORA
 
-document.addEventListener("click", evento => {
-
-    const caminho = evento.composedPath();
-
-    if (
-        !caminho.includes(menuNavegacao) &&
-        !caminho.includes(botaoMenuMobile)
-    ) {
-        fecharMenuMobile();
-    }
 
 });
 
@@ -504,16 +493,18 @@ if (botaoMenuMobile && menuNavegacao) {
 
     // FECHAR AO CLICAR FORA
 
-    document.addEventListener("click", evento => {
+document.addEventListener("click", evento => {
 
-        if (
-            !menuNavegacao.contains(evento.target) &&
-            !botaoMenuMobile.contains(evento.target)
-        ) {
-            fecharMenuMobile();
-        }
+    const caminho = evento.composedPath();
 
-    });
+    if (
+        !caminho.includes(menuNavegacao) &&
+        !caminho.includes(botaoMenuMobile)
+    ) {
+        fecharMenuMobile();
+    }
+
+});
 
     // FECHAR COM A TECLA ESC
 
