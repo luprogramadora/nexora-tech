@@ -1,67 +1,18 @@
-document.addEventListener("DOMContentLoaded", () => {
 
-    // PARTÍCULAS LUMINOSAS
+   // FECHAR AO CLICAR FORA
 
-    const particulas = document.querySelector(".particulas");
+document.addEventListener("click", evento => {
 
-    if (particulas) {
-        for (let i = 0; i < 8; i++) { {
+    const caminho = evento.composedPath();
 
-            const particula = document.createElement("span");
-
-            particula.classList.add("particula");
-
-            particula.style.left = Math.random() * 100 + "%";
-
-            particula.style.top = Math.random() * 100 + "%";
-
-            particula.style.animationDelay =
-                Math.random() * 6 + "s";
-
-            particula.style.animationDuration =
-                3 + Math.random() * 5 + "s";
-
-            particulas.appendChild(particula);
-        }
+    if (
+        !caminho.includes(menuNavegacao) &&
+        !caminho.includes(botaoMenuMobile)
+    ) {
+        fecharMenuMobile();
     }
 
-    // MOVIMENTO 3D
-
-    const hero = document.querySelector(".hero");
-
-    const visual = document.querySelector(".hero-visual");
-
-    const reduzirMovimento = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    );
-
-    if (hero && visual) {
-
-        hero.addEventListener("mousemove", (evento) => {
-
-            if (reduzirMovimento.matches) return;
-
-            const area = hero.getBoundingClientRect();
-
-            const x = (evento.clientX - area.left)
-                / area.width - 0.5;
-
-            const y = (evento.clientY - area.top)
-                / area.height - 0.5;
-
-            visual.style.transform = `
-                                                                                                                                                                                                                                                                                                            perspective(1000px)
-                                                                                                                                                                                                                                                                                                                            rotateY(${x * 25}deg)
-                                                                                                                                                                                                                                                                                                                                            rotateX(${-y * 25}deg)
-                                                                                                                                                                                                                                                                                                                                                        `;
-        });
-
-        hero.addEventListener("mouseleave", () => {
-
-            visual.style.transform =
-                "perspective(1000px) rotateY(0deg) rotateX(0deg)";
-        });
-    }
+});
 
 });
 // CATÁLOGO DE PRODUTOS
