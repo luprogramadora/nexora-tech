@@ -506,3 +506,133 @@ if (botaoTopo) {
     });
 
 }
+// SISTEMA DE FAVORITOS
+
+let favoritos = [];
+
+try {
+    favoritos = JSON.parse(
+        localStorage.getItem("nexoraFavoritos")
+    ) || [];
+} catch {
+    favoritos = [];
+}
+
+let somenteFavoritos = false;
+
+function atualizarFavoritos() {
+
+    document.querySelectorAll(".btn-favorito").forEach(botao => {
+
+        const id = botao.dataset.id;
+        const ativo = favoritos.includes(id);
+
+        botao.classList.toggle("ativo", ativo);
+
+        botao.innerHTML = ativo
+            ? '<i class="fa-solid fa-heart"></i>'
+            : '<i class="fa-regular fa-heart"></i>';
+
+        botao.setAttribute("aria-pressed", String(ativo));
+
+        botao.setAttribute("aria-label", ativo
+            ? "Remover dos favoritos"
+            : "Adicionar aos favoritos");
+
+        const card = botao.closest(".produto-card");
+
+        if (card) {
+            card.style.display =
+                somenteFavoritos && !ativo ? "none" : "";
+        }
+
+    });
+
+    const contador = document.getElementById(
+        "contador-favoritos"
+    );
+
+    if (contador) {
+        contador.textContent = favoritos.length;
+    }
+
+    const menu = document.getElementById("abrir-favoritos");
+
+    if (menu) {
+        menu.classList.toggle("ativo", somenteFavoritos);
+        menu.setAttribute(
+            "aria-pressed", String(somenteFavoritos)
+        );
+    }
+
+}
+
+// ADICIONAR E REMOVER FAVORITOS
+
+document.addEventListener("click", evento => {
+
+    const botao = evento.target.closest(".btn-favorito");
+
+    if (!botao) return;
+
+    const id = botao.dataset.id;
+
+    if (favoritos.includes(id)) {
+        favoritos = favoritos.filter(item => item !== id);
+    } else {
+        favoritos.push(id);
+    }
+
+    localStorage.setItem(
+        "nexoraFavoritos",
+        JSON.stringify(favoritos)
+    );
+
+    atualizarFavoritos();
+
+});
+
+// FAVORITOS NO MENU SUPERIOR
+
+const menuFavoritos = document.getElementById(
+    "abrir-favoritos"
+);
+
+if (menuFavoritos) {
+
+    menuFavoritos.addEventListener("click", () => {
+
+        somenteFavoritos = !somenteFavoritos;
+
+        document.getElementById("pesquisa-produtos").value = "";
+
+        document.querySelectorAll(".filtro").forEach(botao => {
+            botao.classList.toggle(
+                "ativo", botao.dataset.categoria === "Todos"
+            );
+        });
+
+        mostrarProdutos("Todos");
+
+        atualizarFavoritos();
+
+        document.getElementById("produtos").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    });
+
+}
+
+// ATUALIZAR APÓS PESQUISAS E FILTROS
+
+const observadorFavoritos = new MutationObserver(() => {
+    atualizarFavoritos();
+});
+
+observadorFavoritos.observe(
+    document.getElementById("lista-produtos"),
+    { childList: true }
+);
+
+atualizarFavoritos();
