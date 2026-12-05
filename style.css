@@ -1442,3 +1442,134 @@ footer {
         padding: 35px 6% 20px;
     }
 }
+/* MENU HAMBÚRGUER */
+
+.header .btn-menu-mobile {
+    display: none;
+}
+
+/* CONTADOR DE FAVORITOS */
+
+.btn-menu-favoritos {
+    position: relative;
+}
+
+#contador-favoritos {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #22d3ee;
+    color: #080e19;
+    font-size: 10px;
+    font-weight: bold;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CABEÇALHO NO CELULAR */
+
+@media (max-width: 768px) {
+
+    .header {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+        padding: 15px 12px;
+        gap: 8px;
+        width: 100%;
+        box-sizing: border-box;
+        z-index: 1000;
+    }
+
+    .header .logo {
+        font-size: 16px;
+        white-space: nowrap;
+        letter-spacing: 0;
+    }
+
+    .header .acoes-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .header .acoes-header button {
+        font-size: 17px;
+        padding: 5px;
+    }
+
+    .header .btn-menu-mobile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        color: #22d3ee;
+        cursor: pointer;
+    }
+
+    .header .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: #101b2d;
+        border-bottom: 1px solid #22d3ee50;
+        box-shadow: 0 15px 30px #00000060;
+        padding: 20px;
+        box-sizing: border-box;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .header .menu.ativo {
+        display: flex;
+        animation: abrirMenuMobile 0.3s ease;
+    }
+
+    .header .menu a {
+        display: block;
+        padding: 15px;
+        color: white;
+        border-radius: 8px;
+        background: #152238;
+        text-align: left;
+    }
+
+    .header .menu a:hover {
+        color: #22d3ee;
+        background: #22d3ee15;
+    }
+
+    #inicio,
+    #produtos,
+    #ofertas,
+    #contato {
+        scroll-margin-top: 85px;
+    }
+}
+
+@keyframes abrirMenuMobile {
+
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
