@@ -86,7 +86,7 @@ const informacoesProdutos = {
 
     },
 
-    "mouse.png": {
+    imagem: "mouse.webp",: {
 
         descricao: "Tenha mais controle e precisão em cada movimento. Ideal para jogos competitivos e atividades do dia a dia.",
 
