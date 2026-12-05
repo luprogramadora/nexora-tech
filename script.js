@@ -789,3 +789,168 @@ if (modalProduto) {
     });
 
 }
+// CHECKOUT NEXORA TECH
+
+const checkoutModal = document.getElementById("checkout-modal");
+
+const resumoItens = document.getElementById("resumo-itens");
+
+const resumoValores = document.getElementById("resumo-valores");
+
+// CALCULAR FRETE
+
+function calcularFrete(subtotal) {
+
+    return subtotal >= 500 ? 0 : 19.90;
+
+}
+
+// ATUALIZAR RESUMO DO PEDIDO
+
+function atualizarResumoPedido() {
+
+    let subtotal = 0;
+
+    resumoItens.innerHTML = carrinho.map(produto => {
+
+        const valorProduto =
+            produto.preco * produto.quantidade;
+
+        subtotal += valorProduto;
+
+        return `
+
+            <div class="resumo-item">
+
+                <img src="${produto.imagem}"
+                     alt="${produto.nome}">
+
+                <div>
+
+                    <h4>${produto.nome}</h4>
+
+                    <p>Quantidade: ${produto.quantidade}</p>
+
+                    <strong>
+                        ${formatarPreco(valorProduto)}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+    const frete = calcularFrete(subtotal);
+
+    const total = subtotal + frete;
+
+    resumoValores.innerHTML = `
+
+        <div class="resumo-linha">
+
+            <span>Subtotal</span>
+
+            <strong>${formatarPreco(subtotal)}</strong>
+
+        </div>
+
+        <div class="resumo-linha">
+
+            <span>Frete</span>
+
+            <strong>
+                ${frete === 0 ? "GRÁTIS" : formatarPreco(frete)}
+            </strong>
+
+        </div>
+
+        <div class="resumo-total">
+
+            <span>Total</span>
+
+            <strong>${formatarPreco(total)}</strong>
+
+        </div>
+
+    `;
+
+}
+
+// ABRIR CHECKOUT
+
+function abrirCheckout() {
+
+    if (!checkoutModal) return;
+
+    if (carrinho.length === 0) {
+
+        alert("Adicione produtos ao carrinho primeiro.");
+
+        return;
+
+    }
+
+    atualizarResumoPedido();
+
+    fecharCarrinho();
+
+    checkoutModal.hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    document.getElementById("nome-checkout")?.focus();
+
+}
+
+// FECHAR CHECKOUT
+
+function fecharCheckout() {
+
+    if (!checkoutModal) return;
+
+    checkoutModal.hidden = true;
+
+    document.body.style.overflow = "";
+
+}
+
+// BOTÃO FINALIZAR COMPRA
+
+document.getElementById("finalizar-compra")
+    ?.addEventListener("click", abrirCheckout);
+
+// BOTÃO FECHAR
+
+document.getElementById("fechar-checkout")
+    ?.addEventListener("click", fecharCheckout);
+
+// FECHAR AO CLICAR FORA
+
+if (checkoutModal) {
+
+    checkoutModal.addEventListener("click", evento => {
+
+        if (evento.target === checkoutModal) {
+
+            fecharCheckout();
+
+        }
+
+    });
+
+}
+
+// FECHAR COM A TECLA ESC
+
+document.addEventListener("keydown", evento => {
+
+    if (evento.key === "Escape") {
+
+        fecharCheckout();
+
+    }
+
+});
