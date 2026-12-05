@@ -393,3 +393,41 @@ document.getElementById("btn-pesquisa")
         campoPesquisa.focus({ preventScroll: true });
 
     });
+// FORMULÁRIO DE CONTATO
+
+const formContato = document.getElementById(
+    "form-contato"
+);
+
+if (formContato) {
+
+    const avisoContato = document.createElement("div");
+
+    avisoContato.className = "mensagem-contato";
+
+    avisoContato.setAttribute("role", "status");
+
+    formContato.appendChild(avisoContato);
+
+    formContato.addEventListener("submit", evento => {
+
+        evento.preventDefault();
+
+        avisoContato.innerHTML = `
+            <i class="fa-solid fa-circle-check"></i>
+
+            <h4>Mensagem simulada com sucesso!</h4>
+
+            <p>
+                Obrigado pelo seu contato.
+                Nenhuma mensagem real foi enviada.
+            </p>
+        `;
+
+        avisoContato.classList.add("ativo");
+
+        formContato.reset();
+
+    });
+
+}
