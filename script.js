@@ -56,6 +56,11 @@ function mostrarProdutos(categoria = "Todos") {
     }
     listaProdutos.innerHTML = filtrados.map(produto => `
             <article class="produto-card">
+            <button class="btn-favorito"
+        data-id="${produto.id}"
+        aria-label="Adicionar aos favoritos">
+    <i class="fa-regular fa-heart"></i>
+</button>
 
             <span class="selo-produto">
             ${produto.selo}
