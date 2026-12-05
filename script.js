@@ -536,3 +536,35 @@ if (botaoMenuMobile && menuNavegacao) {
     });
 
 }
+// VOLTAR AO TOPO
+
+const botaoTopo = document.getElementById("voltar-topo");
+
+if (botaoTopo) {
+
+    function atualizarBotaoTopo() {
+
+        botaoTopo.classList.toggle(
+            "ativo", window.scrollY > 400
+        );
+
+    }
+
+    window.addEventListener(
+        "scroll",
+        atualizarBotaoTopo,
+        { passive: true }
+    );
+
+    atualizarBotaoTopo();
+
+    botaoTopo.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+
+    });
+
+}
