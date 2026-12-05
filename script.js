@@ -1,20 +1,17 @@
-
-   // FECHAR AO CLICAR FORA
-
-document.addEventListener("click", evento => {
-
-    const caminho = evento.composedPath();
-
-    if (
-        !caminho.includes(menuNavegacao) &&
-        !caminho.includes(botaoMenuMobile)
-    ) {
-        fecharMenuMobile();
+// PARTÍCULAS LUMINOSAS
+const particulas = document.querySelector(".particulas");
+if (particulas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < 8; i++) {
+        const p = document.createElement("span");
+        p.className = "particula";
+        p.style.left = Math.random() * 100 + "%";
+        p.style.top = Math.random() * 100 + "%";
+        p.style.animationDelay = Math.random() * 6 + "s";
+        p.style.animationDuration = 3 + Math.random() * 5 + "s";
+        particulas.appendChild(p);
     }
+}
 
-});
-
-});
 // CATÁLOGO DE PRODUTOS
 
 const listaProdutos = document.getElementById("lista-produtos");
@@ -50,57 +47,54 @@ function mostrarProdutos(categoria = "Todos") {
     if (filtrados.length === 0) {
 
         listaProdutos.innerHTML = `
-                                                                    <p class="sem-resultados">
-                                                                                Nenhum produto encontrado.
-                                                                                        </p>
-                                                                                            `;
+            <p class="sem-resultados">
+            Nenhum produto encontrado.
+            </p>
+            `;
 
         return;
     }
-    filtrados.forEach(produto => {
+    listaProdutos.innerHTML = filtrados.map(produto => `
+            <article class="produto-card">
 
-        listaProdutos.innerHTML += `
-                                                                            <article class="produto-card">
+            <span class="selo-produto">
+            ${produto.selo}
+            </span>
 
-                                                                                            <span class="selo-produto">
-                                                                                                                ${produto.selo}
-                                                                                                                                </span>
+            <div class="imagem-produto">
+            <img src="${produto.imagem}"
+            alt="${produto.nome}"
+            loading="lazy">
+            </div>
 
-                                                                                                                                                <div class="imagem-produto">
-                                                                                                                                                                    <img src="${produto.imagem}"
-                                                                                                                                                                                             alt="${produto.nome}"
-                                                                                                                                                                                                                      loading="lazy">
-                                                                                                                                                                                                                                      </div>
+            <div class="info-produto">
 
-                                                                                                                                                                                                                                                      <div class="info-produto">
+            <span class="categoria-produto">
+            ${produto.categoria}
+            </span>
 
-                                                                                                                                                                                                                                                                          <span class="categoria-produto">
-                                                                                                                                                                                                                                                                                                  ${produto.categoria}
-                                                                                                                                                                                                                                                                                                                      </span>
+            <h3>${produto.nome}</h3>
 
-                                                                                                                                                                                                                                                                                                                                          <h3>${produto.nome}</h3>
+            <p class="preco-antigo">
+            ${formatarPreco(produto.precoAntigo)}
+            </p>
 
-                                                                                                                                                                                                                                                                                                                                                              <p class="preco-antigo">
-                                                                                                                                                                                                                                                                                                                                                                                      ${formatarPreco(produto.precoAntigo)}
-                                                                                                                                                                                                                                                                                                                                                                                                          </p>
+            <p class="preco-atual">
+            ${formatarPreco(produto.preco)}
+            </p>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                              <p class="preco-atual">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                      ${formatarPreco(produto.preco)}
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </p>
+            <button class="btn-comprar"
+            data-id="${produto.id}">
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              <button class="btn-comprar"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          data-id="${produto.id}">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Adicionar ao carrinho
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <i class="fa-solid fa-cart-shopping"></i>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Adicionar ao carrinho
+            </button>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              </button>
+            </div>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              </div>
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </article>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  `;
-    });
+            </article>
+            `).join("");
 }
 
 // FILTROS POR CATEGORIA
@@ -221,8 +215,8 @@ function atualizarCarrinho() {
 
     if (carrinho.length === 0) {
         itensCarrinho.innerHTML = `
-                                                                                                                                                                                                                            <p>Seu carrinho está vazio.</p>
-                                                                                                                                                                                                                                    `;
+            <p>Seu carrinho está vazio.</p>
+            `;
     }
 
     carrinho.forEach(produto => {
@@ -231,47 +225,47 @@ function atualizarCarrinho() {
         quantidadeTotal += produto.quantidade;
 
         itensCarrinho.innerHTML += `
-                                                                                                                                                                                                                                                                                <div class="item-carrinho">
+            <div class="item-carrinho">
 
-                                                                                                                                                                                                                                                                                                <img src="${produto.imagem}"
-                                                                                                                                                                                                                                                                                                                     alt="${produto.nome}">
+            <img src="${produto.imagem}"
+            alt="${produto.nome}">
 
-                                                                                                                                                                                                                                                                                                                                     <div class="item-info">
+            <div class="item-info">
 
-                                                                                                                                                                                                                                                                                                                                                         <h3>${produto.nome}</h3>
+            <h3>${produto.nome}</h3>
 
-                                                                                                                                                                                                                                                                                                                                                                             <p>
-                                                                                                                                                                                                                                                                                                                                                                                                     ${formatarPreco(produto.preco)}
-                                                                                                                                                                                                                                                                                                                                                                                                                         </p>
+            <p>
+            ${formatarPreco(produto.preco)}
+            </p>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                             <div class="quantidade">
+            <div class="quantidade">
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                     <button aria-label="Diminuir quantidade"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 onclick="alterarQuantidade(${produto.id}, -1)">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             -
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     </button>
+            <button aria-label="Diminuir quantidade"
+            onclick="alterarQuantidade(${produto.id}, -1)">
+            -
+            </button>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             <span>${produto.quantidade}</span>
+            <span>${produto.quantidade}</span>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     <button aria-label="Aumentar quantidade"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 onclick="alterarQuantidade(${produto.id}, 1)">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             +
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     </button>
+            <button aria-label="Aumentar quantidade"
+            onclick="alterarQuantidade(${produto.id}, 1)">
+            +
+            </button>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         </div>
+            </div>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         </div>
+            </div>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         <button class="remover-item"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             aria-label="Remover produto"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 onclick="removerProduto(${produto.id})">
+            <button class="remover-item"
+            aria-label="Remover produto"
+            onclick="removerProduto(${produto.id})">
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     <i class="fa-solid fa-trash"></i>
+            <i class="fa-solid fa-trash"></i>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     </button>
+            </button>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 </div>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         `;
+            </div>
+            `;
     });
 
     totalCarrinho.textContent = formatarPreco(total);
@@ -303,9 +297,6 @@ document.addEventListener("click", evento => {
     if (evento.target.closest("#abrir-carrinho")) {
         abrirCarrinho();
     }
-});
-
-
 });
 
 // FECHAR COM A TECLA ESC
