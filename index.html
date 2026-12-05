@@ -50,6 +50,16 @@
             <span id="contador-favoritos">0</span>
 
         </button>
+            <!-- BOTÃO MEUS PEDIDOS -->
+
+<button id="abrir-pedidos"
+        class="btn-pedidos"
+        aria-label="Meus pedidos"
+        title="Meus pedidos">
+
+    <i class="fa-solid fa-box-open"></i>
+
+</button>
 
         <button class="btn-carrinho"
                 id="abrir-carrinho"
@@ -677,6 +687,34 @@
             <i class="fa-solid fa-arrow-right"></i>
 
         </button>
+
+    </div>
+
+</div>
+        <!-- HISTÓRICO DE PEDIDOS -->
+
+<div id="modal-pedidos"
+     class="modal-pedidos"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Meus pedidos"
+     hidden>
+
+    <div class="pedidos-conteudo">
+
+        <button id="fechar-pedidos"
+                class="fechar-modal"
+                aria-label="Fechar pedidos">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <h2>MEUS <span>PEDIDOS</span></h2>
+
+        <p>Acompanhe seu histórico de compras.</p>
+
+        <div id="lista-pedidos"></div>
 
     </div>
 
