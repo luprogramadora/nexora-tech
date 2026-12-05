@@ -1244,3 +1244,49 @@ footer {
         font-size: 18px;
     }
 }
+/* CONFIRMAÇÃO DE CONTATO */
+
+.mensagem-contato {
+    display: none;
+    padding: 20px;
+    background: #22d3ee10;
+    border: 1px solid #22d3ee60;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.mensagem-contato.ativo {
+    display: block;
+    animation: aparecerMensagem 0.5s ease;
+}
+
+.mensagem-contato i {
+    color: #22d3ee;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.mensagem-contato h4 {
+    color: #22d3ee;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.mensagem-contato p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@keyframes aparecerMensagem {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
