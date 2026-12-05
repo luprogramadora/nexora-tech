@@ -1573,3 +1573,33 @@ footer {
         transform: translateY(0);
     }
 }
+/* BOTÃO VOLTAR AO TOPO */
+
+#voltar-topo {
+    position: fixed;
+    bottom: 25px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #22d3ee;
+    color: #080e19;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 900;
+    box-shadow: 0 0 15px #22d3ee50;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+}
+
+#voltar-topo.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+#voltar-topo:hover {
+    background: white;
+    transform: translateY(-3px);
+}
