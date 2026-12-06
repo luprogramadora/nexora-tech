@@ -974,28 +974,64 @@ function atualizarResumoPedido() {
 
 // ABRIR CHECKOUT
 
-function abrirCheckout() {
+async function abrirCheckout() {
 
     if (!checkoutModal) return;
 
     if (carrinho.length === 0) {
-
         alert("Adicione produtos ao carrinho primeiro.");
-
         return;
-
     }
 
-    atualizarResumoPedido();
+    const botao = document.getElementById("finalizar-compra");
 
-    fecharCarrinho();
+    if (botao?.disabled) return;
 
-    checkoutModal.hidden = false;
+    if (botao) botao.disabled = true;
 
-    document.body.style.overflow = "hidden";
+    try {
 
-    document.getElementById("nome-checkout")?.focus();
+        const dados = await buscarProdutosSupabase();
 
+        for (const item of carrinho) {
+
+            const produtoAtual = dados.find(
+                produto => produto.id === item.id
+            );
+
+            if (
+                !produtoAtual ||
+                produtoAtual.estoque < item.quantidade ||
+                produtoAtual.preco !== item.preco
+            ) {
+                alert("O estoque ou preço foi alterado. Atualize a página e confira seu carrinho.");
+                return;
+            }
+        }
+
+        if (carrinho.length === 0) return;
+
+        atualizarResumoPedido();
+
+        fecharCarrinho();
+
+        checkoutModal.hidden = false;
+
+        document.body.style.overflow = "hidden";
+
+        document.getElementById("nome-checkout")?.focus();
+
+    } catch (erro) {
+
+        console.error("Erro ao consultar estoque:", erro);
+
+        alert("Não foi possível consultar o estoque. Tente novamente.");
+
+    } finally {
+
+        if (botao) botao.disabled = false;
+
+    }
 }
 
 // FECHAR CHECKOUT
