@@ -130,7 +130,15 @@ function mostrarProdutos(categoria = "Todos") {
             ${formatarPreco(produto.preco)}
             </p>
 
-        <p class="estoque-produto">
+        <p class="estoque-produto ${
+    produto.estoque == null
+    ? ""
+    : produto.estoque === 0
+    ? "estoque-esgotado"
+    : produto.estoque <= 3
+    ? "estoque-baixo"
+    : ""
+}">
     ${produto.estoque == null
         ? "Consultando estoque..."
         : produto.estoque === 0
