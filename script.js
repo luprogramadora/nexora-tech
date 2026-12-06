@@ -232,7 +232,22 @@ function adicionarProduto(id) {
 
     if (!produto) return;
 
+    if (produto.estoque == null) {
+        alert("Aguarde a consulta do estoque.");
+        return;
+    }
+
+    if (produto.estoque <= 0) {
+        alert("Produto esgotado!");
+        return;
+    }
+
     const existente = carrinho.find(item => item.id === id);
+
+    if (existente && existente.quantidade >= produto.estoque) {
+        alert("Você atingiu o limite de estoque disponível!");
+        return;
+    }
 
     if (existente) {
         existente.quantidade++;
@@ -246,7 +261,6 @@ function adicionarProduto(id) {
     atualizarCarrinho();
     abrirCarrinho();
 }
-
 // ALTERAR QUANTIDADE
 
 function alterarQuantidade(id, valor) {
@@ -254,6 +268,21 @@ function alterarQuantidade(id, valor) {
     const produto = carrinho.find(item => item.id === id);
 
     if (!produto) return;
+
+    const produtoAtual = produtos.find(item => item.id === id);
+
+    if (valor > 0) {
+
+        if (!produtoAtual || produtoAtual.estoque == null) {
+            alert("Aguarde a consulta do estoque.");
+            return;
+        }
+
+        if (produto.quantidade + valor > produtoAtual.estoque) {
+            alert("Você atingiu o limite de estoque disponível!");
+            return;
+        }
+    }
 
     produto.quantidade += valor;
 
