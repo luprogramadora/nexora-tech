@@ -75,11 +75,10 @@ function mostrarProdutos(categoria = "Todos") {
             </span>
 
             <div class="imagem-produto" data-id="${produto.id}">
-            <img src="${produto.imagem}"
-            <img src="${escaparHTML(produto.imagem)}"
-alt="${escaparHTML(produto.nome)}"
-loading="lazy">
-            </div>
+    <img src="${escaparHTML(produto.imagem)}"
+         alt="${escaparHTML(produto.nome)}"
+         loading="lazy">
+</div>
 
             <div class="info-produto">
 
