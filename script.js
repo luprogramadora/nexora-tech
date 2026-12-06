@@ -1559,3 +1559,34 @@ document.addEventListener("keydown", evento => {
     }
 
 });
+// CARREGAR PRODUTOS DO SUPABASE
+
+async function carregarProdutos() {
+    try {
+        const dados = await buscarProdutosSupabase();
+
+        produtos.splice(0, produtos.length, ...dados);
+
+        dados.forEach(produto => {
+            informacoesProdutos[produto.imagem] = {
+                descricao: produto.descricao,
+                especificacoes: produto.especificacoes
+            };
+        });
+
+        const filtroAtivo = document.querySelector(".filtro.ativo");
+
+        mostrarProdutos(
+            filtroAtivo ? filtroAtivo.dataset.categoria : "Todos"
+        );
+
+        atualizarFavoritos();
+
+        console.log("Produtos carregados do Supabase:", dados.length);
+
+    } catch (erro) {
+        console.error("Erro ao carregar produtos:", erro);
+    }
+}
+
+carregarProdutos();
