@@ -18,17 +18,23 @@ async function buscarProdutosSupabase() {
     }
 
     const dados = await resposta.json();
-
-    return dados.map(produto => ({
-        id: Number(produto.id),
-        nome: produto.nome,
-        categoria: produto.categoria,
-        preco: Number(produto.preco),
-        precoAntigo: Number(produto.preco_antigo),
-        imagem: produto.imagem,
-        selo: produto.selo,
-        descricao: produto.descricao,
-        especificacoes: produto.especificacoes || [],
-        estoque: Number(produto.estoque)
-    }));
+return dados.map(produto => ({
+    id: validarInteiro(produto.id),
+    nome: String(produto.nome ?? ""),
+    categoria: String(produto.categoria ?? ""),
+    preco: validarNumero(produto.preco, NaN),
+    precoAntigo: validarNumero(produto.preco_antigo),
+    imagem: validarImagem(produto.imagem),
+    selo: String(produto.selo ?? ""),
+    descricao: String(produto.descricao ?? ""),
+    especificacoes: Array.isArray(produto.especificacoes)
+        ? produto.especificacoes.map(item => String(item))
+        : [],
+    estoque: validarInteiro(produto.estoque)
+})).filter(produto =>
+    produto.id > 0 &&
+    produto.nome.trim() !== "" &&
+    Number.isFinite(produto.preco)
+);
+    
 }
