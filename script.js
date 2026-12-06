@@ -71,22 +71,23 @@ function mostrarProdutos(categoria = "Todos") {
 </button>
 
             <span class="selo-produto">
-            ${produto.selo}
+            ${escaparHTML(produto.selo)}
             </span>
 
             <div class="imagem-produto" data-id="${produto.id}">
             <img src="${produto.imagem}"
-            alt="${produto.nome}"
-            loading="lazy">
+            <img src="${escaparHTML(produto.imagem)}"
+alt="${escaparHTML(produto.nome)}"
+loading="lazy">
             </div>
 
             <div class="info-produto">
 
             <span class="categoria-produto">
-            ${produto.categoria}
+            ${escaparHTML(produto.categoria)}
             </span>
 
-            <h3>${produto.nome}</h3>
+            <h3>${escaparHTML(produto.nome)}</h3>
 
             <p class="preco-antigo">
             ${formatarPreco(produto.precoAntigo)}
@@ -245,7 +246,7 @@ function atualizarCarrinho() {
 
             <div class="item-info">
 
-            <h3>${produto.nome}</h3>
+            ${escaparHTML(produto.nome)}
 
             <p>
             ${formatarPreco(produto.preco)}
