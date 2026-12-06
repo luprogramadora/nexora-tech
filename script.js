@@ -32,6 +32,30 @@ function validarImagem(valor) {
         ? imagem
         : "headset.webp";
 }
+function validarNumero(valor, padrao = 0) {
+    if (
+        valor === null ||
+        valor === undefined ||
+        (typeof valor !== "number" &&
+         typeof valor !== "string") ||
+        String(valor).trim() === ""
+    ) {
+        return padrao;
+    }
+
+    const numero = Number(valor);
+
+    return Number.isFinite(numero) && numero >= 0
+        ? numero
+        : padrao;
+}
+function validarInteiro(valor, padrao = 0) {
+    const numero = validarNumero(valor, NaN);
+
+    return Number.isSafeInteger(numero)
+        ? numero
+        : padrao;
+}
 const listaProdutos = document.getElementById("lista-produtos");
 
 function formatarPreco(valor) {
