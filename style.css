@@ -2502,3 +2502,28 @@ footer {
         animation: none;
     }
 }
+/* CONTROLE DE ESTOQUE */
+
+.estoque-produto {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4ade80;
+    margin: 10px 0;
+}
+
+.estoque-produto.estoque-baixo {
+    color: #fbbf24;
+}
+
+.estoque-produto.estoque-esgotado {
+    color: #f87171;
+}
+
+.btn-comprar:disabled {
+    background: #374151;
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.7;
+    box-shadow: none;
+    transform: none;
+}
