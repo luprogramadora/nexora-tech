@@ -22,6 +22,16 @@ function escaparHTML(valor) {
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
 }
+function validarImagem(valor) {
+    const imagem = String(valor ?? "").trim();
+
+    const formatoValido =
+        /^[a-zA-Z0-9_-]+\.(webp|png|jpg|jpeg)$/i;
+
+    return formatoValido.test(imagem)
+        ? imagem
+        : "headset.webp";
+}
 const listaProdutos = document.getElementById("lista-produtos");
 
 function formatarPreco(valor) {
@@ -75,7 +85,7 @@ function mostrarProdutos(categoria = "Todos") {
             </span>
 
             <div class="imagem-produto" data-id="${produto.id}">
-    <img src="${escaparHTML(produto.imagem)}"
+    <img src="${escaparHTML(validarImagem(produto.imagem))}" 
          alt="${escaparHTML(produto.nome)}"
          loading="lazy">
 </div>
@@ -240,7 +250,7 @@ function atualizarCarrinho() {
         itensCarrinho.innerHTML += `
             <div class="item-carrinho">
 
-            <img src="${escaparHTML(produto.imagem)}"
+            <img src="${escaparHTML(validarImagem(produto.imagem))}"
 alt="${escaparHTML(produto.nome)}">
 
             <div class="item-info">
@@ -671,18 +681,18 @@ function abrirDetalhes(id) {
 
             <div class="detalhes-imagem">
 
-                <img src="${produto.imagem}"
-                     alt="${produto.nome}">
+                <img src="${escaparHTML(validarImagem(produto.imagem))}"
+alt="${escaparHTML(produto.nome)}">
 
             </div>
 
             <div class="detalhes-info">
 
                 <span class="categoria-produto">
-                    ${produto.categoria}
+                    ${escaparHTML(produto.categoria)}
                 </span>
 
-                <h2>${produto.nome}</h2>
+                <h2>${escaparHTML(produto.nome)}</h2>
 
                 <div class="detalhes-avaliacao">
                     ★★★★★
@@ -698,7 +708,7 @@ function abrirDetalhes(id) {
                 </p>
 
                 <p class="detalhes-descricao">
-                    ${informacoes.descricao}
+                    ${escaparHTML(informacoes.descricao)}
                 </p>
 
                 <h3>Especificações técnicas</h3>
@@ -830,7 +840,7 @@ function atualizarResumoPedido() {
 
             <div class="resumo-item">
 
-                <img src="${escaparHTML(produto.imagem)}"
+                <img src="${escaparHTML(validarImagem(produto.imagem))}"
      alt="${escaparHTML(produto.nome)}">
 
                 <div>
