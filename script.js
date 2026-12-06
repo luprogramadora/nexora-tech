@@ -1566,6 +1566,22 @@ async function carregarProdutos() {
         const dados = await buscarProdutosSupabase();
 
         produtos.splice(0, produtos.length, ...dados);
+        // SINCRONIZAR CARRINHO COM O BANCO
+
+carrinho = carrinho.map(item => {
+    const produtoAtual = produtos.find(
+        produto => produto.id === item.id
+    );
+
+    if (!produtoAtual) return null;
+
+    return {
+        ...produtoAtual,
+        quantidade: item.quantidade
+    };
+}).filter(item => item !== null);
+
+atualizarCarrinho();
 
         dados.forEach(produto => {
             informacoesProdutos[produto.imagem] = {
