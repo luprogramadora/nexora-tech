@@ -130,14 +130,28 @@ function mostrarProdutos(categoria = "Todos") {
             ${formatarPreco(produto.preco)}
             </p>
 
-            <button class="btn-comprar"
-            data-id="${produto.id}">
+        <p class="estoque-produto">
+    ${produto.estoque == null
+        ? "Consultando estoque..."
+        : produto.estoque === 0
+        ? "Produto esgotado"
+        : produto.estoque <= 3
+        ? `Últimas ${produto.estoque} unidades!`
+        : `${produto.estoque} unidades disponíveis`}
+</p>
 
-            <i class="fa-solid fa-cart-shopping"></i>
-            Adicionar ao carrinho
+<button class="btn-comprar"
+data-id="${produto.id}"
+${produto.estoque == null || produto.estoque === 0 ? "disabled" : ""}>
 
-            </button>
+<i class="fa-solid fa-cart-shopping"></i>
+${produto.estoque == null
+    ? "Aguarde..."
+    : produto.estoque === 0
+    ? "ESGOTADO"
+    : "Adicionar ao carrinho"}
 
+</button>
             </div>
 
             </article>
