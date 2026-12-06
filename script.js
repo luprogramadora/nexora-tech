@@ -27,7 +27,7 @@ function validarImagem(valor) {
 
     const formatoValido =
         /^[a-zA-Z0-9_-]+\.(webp|png|jpg|jpeg)$/i;
-
+ 
     return formatoValido.test(imagem)
         ? imagem
         : "headset.webp";
@@ -1619,21 +1619,40 @@ async function carregarProdutos() {
         produtos.splice(0, produtos.length, ...dados);
         // SINCRONIZAR CARRINHO COM O BANCO
 
+let estoqueAlterado = false;
+
 carrinho = carrinho.map(item => {
+
     const produtoAtual = produtos.find(
         produto => produto.id === item.id
     );
 
-    if (!produtoAtual) return null;
+    if (!produtoAtual || produtoAtual.estoque <= 0) {
+        estoqueAlterado = true;
+        return null;
+    }
+
+    const quantidade = Math.min(
+        item.quantidade,
+        produtoAtual.estoque
+    );
+
+    if (quantidade !== item.quantidade) {
+        estoqueAlterado = true;
+    }
 
     return {
         ...produtoAtual,
-        quantidade: item.quantidade
+        quantidade: quantidade
     };
+
 }).filter(item => item !== null);
 
 atualizarCarrinho();
 
+if (estoqueAlterado) {
+    alert("Seu carrinho foi atualizado conforme o estoque disponível.");
+}
         dados.forEach(produto => {
             informacoesProdutos[produto.imagem] = {
                 descricao: produto.descricao,
