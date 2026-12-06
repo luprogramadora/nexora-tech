@@ -240,12 +240,12 @@ function atualizarCarrinho() {
         itensCarrinho.innerHTML += `
             <div class="item-carrinho">
 
-            <img src="${produto.imagem}"
-            alt="${produto.nome}">
+            <img src="${escaparHTML(produto.imagem)}"
+alt="${escaparHTML(produto.nome)}">
 
             <div class="item-info">
 
-            ${escaparHTML(produto.nome)}
+            <h3>${escaparHTML(produto.nome)}</h3>
 
             <p>
             ${formatarPreco(produto.preco)}
