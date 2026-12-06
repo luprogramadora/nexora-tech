@@ -708,7 +708,7 @@ function abrirDetalhes(id) {
                     ${informacoes.especificacoes.map(item => `
                         <li>
                             <i class="fa-solid fa-check"></i>
-                            ${item}
+                            ${escaparHTML(item)}
                         </li>
                     `).join("")}
 
