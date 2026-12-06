@@ -14,6 +14,14 @@ if (particulas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 // CATÁLOGO DE PRODUTOS
 
+function escaparHTML(valor) {
+    return String(valor ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 const listaProdutos = document.getElementById("lista-produtos");
 
 function formatarPreco(valor) {
