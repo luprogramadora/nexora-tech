@@ -830,12 +830,12 @@ function atualizarResumoPedido() {
 
             <div class="resumo-item">
 
-                <img src="${produto.imagem}"
-                     alt="${produto.nome}">
+                <img src="${escaparHTML(produto.imagem)}"
+     alt="${escaparHTML(produto.nome)}">
 
                 <div>
 
-                    <h4>${produto.nome}</h4>
+                    <h4>${escaparHTML(produto.nome)}</h4>
 
                     <p>Quantidade: ${produto.quantidade}</p>
 
