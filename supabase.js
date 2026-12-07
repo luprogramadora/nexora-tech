@@ -38,3 +38,35 @@ return dados.map(produto => ({
 );
     
 }
+// ENVIAR PEDIDO AO SUPABASE
+
+async function criarPedidoSupabase(pedido) {
+
+    const resposta = await fetch(
+        `${SUPABASE_URL}/functions/v1/criar-pedido`,
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "apikey": SUPABASE_KEY
+            },
+
+            body: JSON.stringify(pedido)
+        }
+    );
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok || dados.sucesso !== true) {
+
+        throw new Error(
+            dados.mensagem ||
+            "Não foi possível criar o pedido."
+        );
+
+    }
+
+    return dados.pedido;
+
+}
