@@ -891,12 +891,67 @@ const resumoItens = document.getElementById("resumo-itens");
 const resumoValores = document.getElementById("resumo-valores");
 
 // CALCULAR FRETE
+// MODALIDADE DE ENTREGA
+
+const campoModalidade = document.getElementById(
+    "modalidade-checkout"
+);
+
+function atualizarModalidadeEntrega() {
+
+    const entrega = campoModalidade.value === "entrega";
+
+    const camposEndereco = [
+        "cep-checkout",
+        "rua-checkout",
+        "numero-checkout",
+        "bairro-checkout",
+        "cidade-checkout",
+        "estado-checkout"
+    ];
+
+    camposEndereco.forEach(id => {
+
+        const campo = document.getElementById(id);
+
+        if (!campo) return;
+
+        campo.required = entrega;
+        campo.disabled = !entrega;
+        campo.hidden = !entrega;
+
+        const label = document.querySelector(
+            `label[for="${id}"]`
+        );
+
+        if (label) {
+            label.hidden = !entrega;
+        }
+
+    });
+
+    atualizarResumoPedido();
+
+}
+
+campoModalidade.addEventListener(
+    "change",
+    atualizarModalidadeEntrega
+);
+
+// CALCULAR FRETE
 
 function calcularFrete(subtotal) {
+
+    if (campoModalidade.value === "retirada") {
+        return 0;
+    }
 
     return subtotal >= 500 ? 0 : 19.90;
 
 }
+
+
 
 // ATUALIZAR RESUMO DO PEDIDO
 
